@@ -9,7 +9,7 @@ step2(Measure)
 
 
 server1 --> |Request| server2
-subgraph Train
+subgraph Measure
   server2 --> step1
   step1 --> |Yes| step2
 end
