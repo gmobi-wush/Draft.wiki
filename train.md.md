@@ -1,3 +1,4 @@
+```
 %% Train Flowchart 
 graph TD;
 
@@ -39,3 +40,4 @@ class step1-2 database
 class server2,step1-4 interface
 
 linkStyle default stroke-width:2px,fill:none,stroke:red;
+```
