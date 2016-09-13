@@ -99,8 +99,47 @@ External System
 1. Data Preparation
     - Prepare features for 7 days data
 2. Feature Vectorization with new data / schema
+    - Input: 
+        - Objects
+        - Schema
+        - Metadata
+            - time: 2016-09-01 00:00:00 ~ 2016-09-08 00:00:00
+            - Data Version: `546874fde5002b6bee2886ca25c984d2`
+            - Data source: impression, click, geo location(ip --> country)
+            - Checksum: ``
+            - Statistics:
+                - Clicks: 1936
+                - Distribution of top 90% req.app.id
+                - Distribution of top 90% req.ext.device.os
+                - Distribution of top 90% req.ext.device.osv
+        - Options
+            - Algorithm: `crc32`
+            - Seed: 142857
+            - Hash size: 2^22
+            - Return Hash Map: true
+    - Output: 
+        - Hash Map
+        - Metadata ( The same as metadata of input )
+        - Sparse Matrix
+        - Response Vector ( number of clicks )
 3. Model Fitting (given previous model)
-
+    - Input: 
+        - Sparse Matrix with dimension (dimension includes hash size)
+        - Response Vector
+    - Updated Model: `NULL` (training new model)
+        - Options
+            - Algorithm: `FTPRL-LogisticRegression`
+            - Algorithm Parameters: 0.1, 1, 0.1, 0.0
+            - Data Weight: all 1
+            - Feature Weight: all 1
+            - Feature Prior: Non
+            - Feature filtering threshold: 10
+            - Export standard deviation: `true`
+    - Output:
+        - Model with standard deviation
+        - Training Statistics:
+            - Training time: 20 secs, Memory usage: 1G, Training measurement: AUC: `0.78`, click : 1936, pclick: 1782.63
+ 
 ## Possible Problem
 
 - CPI is not satisfactory. How do we debug / improve?
