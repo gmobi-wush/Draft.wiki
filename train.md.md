@@ -106,7 +106,7 @@ External System
             - time: 2016-09-01 00:00:00 ~ 2016-09-08 00:00:00
             - Data Version: `546874fde5002b6bee2886ca25c984d2`
             - Data source: impression, click, geo location(ip --> country)
-            - Checksum: ``
+            - Checksum: `NULL`
             - Statistics:
                 - Clicks: 1936
                 - Distribution of top 90% req.app.id
