@@ -1,4 +1,5 @@
 
+![](http://i.imgur.com/8rrzQrn.png)
 
 ## Responsibility
 
