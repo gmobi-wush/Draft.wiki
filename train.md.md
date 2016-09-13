@@ -114,8 +114,9 @@ External System
 
 
 
+# Appendix
 
-
+## Train Flowchart 1 source
 
 ```
 %% Train Flowchart 
@@ -159,4 +160,49 @@ class step1-2 database
 class server2,step1-4 interface
 
 linkStyle default stroke-width:2px,fill:none,stroke:red;
+```
+
+## Train Flowchart 2 Source
+
+```
+graph LR
+
+data(("Data Preparation"))
+fh(("Feature Vectorization"))
+optim(("Optimization"))
+
+clean("Data Cleaning")
+join("Data Joining")
+fe("Feature Extraction")
+dc("Data Cache")
+
+interaction("Interaction")
+nds("Numerical Data Structure")
+fmap("Feature Mapping Construction")
+fc("Feature Cache")
+
+mu("Model Updating")
+mc("Model Cache")
+
+data ==> |Objects| fh
+fh ==> |Matrices| optim
+
+subgraph Data Preparation
+  data --> clean
+  clean --> join
+  join --> fe
+  dc
+end
+
+subgraph Feature Vectorization
+  fh --> interaction
+  interaction --> nds
+  interaction --> fmap
+  fc
+end
+
+subgraph Model Fitting
+  optim --> mu
+  mc
+end
 ```
