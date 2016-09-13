@@ -1,3 +1,122 @@
+
+
+## Responsibility
+
+(*): Should be re-used in `resolve` / `measure`
+
+### Data Preparation*
+
+- Data Cleaning
+- Data Join
+    - User Data
+    - Campaign Data
+- Feature Extraction*
+    - Timestamp ==> Hour
+    - Year of birth ==> Binning
+- Response Generation, Problem Definition
+
+### Feature Vectorization* (pure function)
+
+- Interaction
+- Hashing 
+- Hashing Map (For debugging)
+
+### Model Fitting (pure function)
+
+- Optimization algorithm
+- Optimization parameters
+
+## Interface
+
+### Data Preparation
+
+External System
+
+### Feature Vectorization
+
+- Input: 
+    - (Objects) Data
+    - Schema
+        - Type Verification
+        - Interactions
+    - Metadata
+        - Data Period
+        - Data Source / Data Version
+        - Checksum / Statistics (optional)
+    - Options
+        - (String) Hash algorithm
+        - (Integer) Seed
+        - (Integer) Hash Size
+        - (Boolean) Return Hash Map or not?
+- Output: 
+    - Hash Map(Optional)
+    - Metadata
+    - (Sparse Matrix) Matrices
+    - (Dense Vector) Response Vectors
+
+### Model Fitting
+
+- Input:
+    - (Sparse Matrix) Matrices
+        - Dimension
+        - Value
+    - (Dense Vector) Response Vectors
+    - (String) Identification of Updated Model
+    - Options
+        - (String) Algorithm
+        - (Object) Algorithm Parameters
+        - (Dense Vector) Data Weight
+        - (Dense Vector) Feature Weight
+        - (Dense Vector) Feature Prior
+- Output:
+    - Model
+    - Training Statistics
+        - Training Time
+        - Memory Usage
+        - (Optional, based on algorithm) Verbose of Convergence
+        - Training Measurement
+
+
+## Example Usage
+
+### Model Update
+
+1. Data Preparation
+    - Prepare new data
+2. Feature Vectorization with new data
+3. Model Fitting given previous model
+
+### Model Initialization
+
+1. Data Preparation
+    - Prepare features for 7 days data
+2. Feature Vectorization with new data / schema
+3. Model Fitting
+
+### Triain New Model with New Feature
+
+1. Data Preparation
+    - Prepare features for 7 days data
+2. Feature Vectorization with new data / schema
+3. Model Fitting (given previous model)
+
+## Possible Problem
+
+- CPI is not satisfactory. How do we debug / improve?
+    - Data Preparation
+        - Schema
+        - Statistics
+    - Feature Vectorization
+        - Hash Map
+    - Model Fitting
+        - Verbose of Convergence
+        - Training Measurement
+
+
+
+
+
+
 ```
 %% Train Flowchart 
 graph TD;
