@@ -39,7 +39,7 @@ External System
     - (Objects) Data
     - Schema
         - Type Verification
-        - Interactions
+        - Interaction Specification
     - Metadata
         - Data Period
         - Data Source / Data Version
