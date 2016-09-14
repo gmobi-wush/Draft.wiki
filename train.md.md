@@ -63,12 +63,12 @@ External System
         - Value
     - (Dense Vector) Response Vectors
     - (String) Identification of Updated Model
-    - Options
-        - (String) Algorithm
-        - (Object) Algorithm Parameters
-        - (Dense Vector) Data Weight
-        - (Dense Vector) Feature Weight
-        - (Dense Vector) Feature Prior
+    - Options, an extendable dictionary
+        - (String, required) Algorithm
+        - (Object, optional) Algorithm Parameters
+        - (Dense Vector, optional) Data Weight
+        - (Dense Vector, optional) Feature Weight
+        - (Dense Vector, optional) Feature Prior
 - Output:
     - Model
     - Training Statistics
@@ -83,18 +83,51 @@ External System
 ### Model Update
 
 1. Data Preparation
-    - Prepare new data
-2. Feature Vectorization with new data
-3. Model Fitting given previous model
-
-### Model Initialization
-
-1. Data Preparation
-    - Prepare features for 7 days data
 2. Feature Vectorization with new data / schema
+    - Input: 
+        - Objects
+        - Schema
+        - Metadata
+            - time: 2016-09-08 00:00:00 ~ 2016-09-08 01:00:00 ( 1 hr )
+            - Data Version: `546874fde5002b6bee2886ca25c984d2`
+            - Data source: impression, click, geo location(ip --> country)
+            - Checksum: `NULL`
+            - Statistics:
+                - Clicks: 1936
+                - Distribution of top 90% req.app.id
+                - Distribution of top 90% req.ext.device.os
+                - Distribution of top 90% req.ext.device.osv
+        - Options
+            - Algorithm: `crc32`
+            - Seed: 142857
+            - Hash size: 2^22
+            - Return Hash Map: true
+    - Output: 
+        - Hash Map
+        - Metadata ( The same as metadata of input )
+        - Sparse Matrix
+        - Response Vector ( number of clicks )
 3. Model Fitting
-
+    - Input: 
+        - Sparse Matrix with dimension (dimension includes hash size)
+        - Response Vector
+    - Updated Model: `38abeg` (The identification of the previous model which is trained with the same schema and the latest data is `2016-09-08 00:00:00`)
+        - Options
+            - Algorithm: `FTPRL-LogisticRegression`
+            - Algorithm Parameters: 0.1, 1, 0.1, 0.0
+            - Data Weight: all 1
+            - Feature Weight: all 1
+            - Feature Prior: Non
+            - Feature filtering threshold: 10
+            - Export standard deviation: `true`
+    - Output:
+        - Model with standard deviation
+        - Training Statistics:
+            - Training time: 20 secs, Memory usage: 1G, Training measurement: AUC: `0.78`, click : 1936, pclick: 1782.63
+ 
 ### Triain New Model with New Feature
+
+If we have 7 days of old data with new feature:
 
 1. Data Preparation
     - Prepare features for 7 days data
@@ -122,11 +155,56 @@ External System
         - Metadata ( The same as metadata of input )
         - Sparse Matrix
         - Response Vector ( number of clicks )
-3. Model Fitting (given previous model)
+3. Model Fitting
     - Input: 
         - Sparse Matrix with dimension (dimension includes hash size)
         - Response Vector
     - Updated Model: `NULL` (training new model)
+        - Options
+            - Algorithm: `FTPRL-LogisticRegression`
+            - Algorithm Parameters: 0.1, 1, 0.1, 0.0
+            - Data Weight: all 1
+            - Feature Weight: all 1
+            - Feature Prior: Non
+            - Feature filtering threshold: 10
+            - Export standard deviation: `true`
+    - Output:
+        - Model with standard deviation
+        - Training Statistics:
+            - Training time: 20 secs, Memory usage: 1G, Training measurement: AUC: `0.78`, click : 1936, pclick: 1782.63
+
+If we do not have old data for new feature:
+
+1. Data Preparation
+2. Feature Vectorization with new data / schema
+    - Input: 
+        - Objects
+        - Schema
+        - Metadata
+            - time: 2016-09-08 00:00:00 ~ 2016-09-08 01:00:00 ( 1 hr )
+            - Data Version: `546874fde5002b6bee2886ca25c984d2`
+            - Data source: impression, click, geo location(ip --> country)
+            - Checksum: `NULL`
+            - Statistics:
+                - Clicks: 1936
+                - Distribution of top 90% req.app.id
+                - Distribution of top 90% req.ext.device.os
+                - Distribution of top 90% req.ext.device.osv
+        - Options
+            - Algorithm: `crc32`
+            - Seed: 142857
+            - Hash size: 2^22
+            - Return Hash Map: true
+    - Output: 
+        - Hash Map
+        - Metadata ( The same as metadata of input )
+        - Sparse Matrix
+        - Response Vector ( number of clicks )
+3. Model Fitting
+    - Input: 
+        - Sparse Matrix with dimension (dimension includes hash size)
+        - Response Vector
+    - Updated Model: `38abeg` (The identification of the previous model which is trained with similar schema and the latest data is `2016-09-08 00:00:00`)
         - Options
             - Algorithm: `FTPRL-LogisticRegression`
             - Algorithm Parameters: 0.1, 1, 0.1, 0.0
