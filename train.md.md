@@ -66,9 +66,9 @@ External System
     - Options, an extendable dictionary
         - (String, required) Algorithm
         - (Object, optional) Algorithm Parameters
-        - (Dense Vector, optional) Data Weight
-        - (Dense Vector, optional) Feature Weight
-        - (Dense Vector, optional) Feature Prior
+            - (Dense Vector, optional) Data Weight
+            - (Dense Vector, optional) Feature Weight
+            - (Dense Vector, optional) Feature Prior
 - Output:
     - Model
     - Training Statistics
@@ -77,6 +77,15 @@ External System
         - (Optional, based on algorithm) Verbose of Convergence
         - Training Measurement
 
+```js
+function train(
+  objects, 
+  schema,
+  metadata,
+  hashOptions,
+  lastModelID,
+  modelOptions)
+```
 
 ## Example Usage
 
@@ -125,6 +134,21 @@ External System
         - Training Statistics:
             - Training time: 20 secs, Memory usage: 1G, Training measurement: AUC: `0.78`, click : 1936, pclick: 1782.63
  
+```js
+function train(
+  objectStream, 
+  {required: ["bids.req", "bids.ad", "bids.req.app"], interaction: ["bids.req.app.id", "bids.ad.id"]}, // schema
+  {startTime : 1473292800000, endTime : 1473296400000, dataVersion : "v0.1", dataSource : ["impression", "click", "gmobiUserDatabase"], statistics : {impression : 1024000, click : 13687, app : {"03123412" : 85634, "03124998" : 97423}}, // metadata
+  {algorithm : "crc32", seed : 142857, size: 4194304},
+  "38abeg", 
+  {algorithm : "FTPRL-LogisticRegression", algorithmParameters : {
+    parameter : [0.1, 1, 0.1, 0.1],
+    featureThreshold : 10,
+    std : true
+  }}
+  )
+```
+
 ### Triain New Model with New Feature
 
 If we have 7 days of old data with new feature:
