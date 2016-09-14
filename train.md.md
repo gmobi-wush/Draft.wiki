@@ -139,13 +139,13 @@ function train(
   objectStream, 
   {required: ["bids.req", "bids.ad", "bids.req.app"], interaction: ["bids.req.app.id", "bids.ad.id"]}, // schema
   {startTime : 1473292800000, endTime : 1473296400000, dataVersion : "v0.1", dataSource : ["impression", "click", "gmobiUserDatabase"], statistics : {impression : 1024000, click : 13687, app : {"03123412" : 85634, "03124998" : 97423}}, // metadata
-  {algorithm : "crc32", seed : 142857, size: 4194304},
-  "38abeg", 
+  {algorithm : "crc32", seed : 142857, size: 4194304}, // hash parameters
+  "38abeg", // last model id
   {algorithm : "FTPRL-LogisticRegression", algorithmParameters : {
     parameter : [0.1, 1, 0.1, 0.1],
     featureThreshold : 10,
     std : true
-  }}
+  }} // algorithm parameters
   )
 ```
 
