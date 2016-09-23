@@ -1,3 +1,59 @@
+## Interface
+
+### Data Preparation
+
+- Input: 
+    - (Objects) Data without Ad and response
+    - Filtered Ad List
+- Output:
+    - (List of objects) Combination of Data and Ads
+
+### Feature Vectorization
+
+- Input: 
+    - (Objects) Data
+    - Schema
+        - Type Verification
+        - Interaction Specification
+    - Metadata
+        - Data Source / Data Version
+    - Options
+        - (String) Hash algorithm
+        - (Integer) Seed
+        - (Integer) Hash Size
+- Output: 
+    - Hash Map(Optional)
+    - Metadata
+    - (Sparse Matrix) Matrices
+
+### Prediction
+
+- Input:
+    - (Sparse Matrix) Matrices
+        - Each row represents the feature of a specific ad
+        - Dimension
+        - Value
+    - Options, an extendable dictionary
+         (Boolean, optional) Whether to compute standard deviation of the prediction
+- (Dense Vector) Model
+- Output
+    - Prediction of each ads
+    - (Optional) the standard deviation of the predictions
+
+```js
+function resolve(
+  object,
+  ads,
+  metadata,
+  hashOptions,
+  model,
+  modelOptions)
+```
+
+
+
+## Appendix
+
 ```
 %% Gmobi DataFlow
 graph TD;
