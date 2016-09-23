@@ -1,3 +1,57 @@
+## Interface
+
+### Data Preparation
+
+External System
+
+### Feature Vectorization
+
+- Input: 
+    - (Objects) Data
+    - Schema
+        - Type Verification
+        - Interaction Specification
+    - Metadata
+        - Data Period
+        - Data Source / Data Version
+        - Checksum / Statistics (optional)
+    - Options
+        - (String) Hash algorithm
+        - (Integer) Seed
+        - (Integer) Hash Size
+        - (Boolean) Return Hash Map or not?
+- Output: 
+    - Hash Map(Optional)
+    - Metadata
+    - (Sparse Matrix) Matrices
+    - (Dense Vector) Response Vectors
+
+### Model Measurement
+
+- Input:
+    - (Sparse Matrix) Matrices
+        - Dimension
+        - Value
+    - (Dense Vector) Response Vectors
+    - (Dense Vector) Model
+    - Options, an extendable dictionary
+- Output:
+    - Accuracy of the model
+
+```js
+function measure(
+  objects, 
+  schema,
+  metadata,
+  hashOptions,
+  lastModelID,
+  modelOptions)
+```
+
+
+
+## Appendix
+
 ```
 %% Gmobi DataFlow
 graph TD;
