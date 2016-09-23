@@ -62,7 +62,7 @@ External System
         - Dimension
         - Value
     - (Dense Vector) Response Vectors
-    - (Object) Latest updated model
+    - (Object or String) Latest updated model or its identification
     - Options, an extendable dictionary
         - (String, required) Algorithm
         - (Object, optional) Algorithm Parameters
