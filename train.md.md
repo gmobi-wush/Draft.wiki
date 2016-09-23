@@ -62,7 +62,7 @@ External System
         - Dimension
         - Value
     - (Dense Vector) Response Vectors
-    - (String) Identification of Updated Model
+    - (Object) Latest updated model
     - Options, an extendable dictionary
         - (String, required) Algorithm
         - (Object, optional) Algorithm Parameters
@@ -83,7 +83,7 @@ function train(
   schema,
   metadata,
   hashOptions,
-  lastModelID,
+  lastModel,
   modelOptions)
 ```
 
